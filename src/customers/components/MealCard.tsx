@@ -18,7 +18,7 @@ export const MealCard = ({ id, title, images, price, dietaryTags, vendor }: Meal
             <div className="absolute top-sm left-sm flex gap-xs">
                 {
                     dietaryTags.map( (d, index) => (
-                      <span key={ index } className="bg-secondary/15 text-secondary px-sm py-xs rounded-full font-label-md text-[12px] leading-none uppercase tracking-wider backdrop-blur-sm">
+                      <span key={ index } className="bg-secondary/15 text-white y px-sm py-xs rounded-full font-label-md text-[12px] leading-none uppercase tracking-wider backdrop-blur-sm">
                           { d }
                       </span>
                     ))

@@ -24,11 +24,17 @@ export const MealsPage = () => {
   }, []);
 
   const getSelector = (selectorChoosed: string) => {
-    console.log("getselector", selector);
+    console.log("getselector", selectorChoosed);
     setSelector(selectorChoosed);
 
+    if (selectorChoosed === 'All meals') {
+      setFilter(undefined);
+      setMealsSelected([]);
+      return;
+    }
+
     const mealsToRender =  (meals.filter((meal) => {
-    const isFound = meal.dietaryTags.find( dt => dt === selectorChoosed);
+      const isFound = meal.dietaryTags.find( dt => dt === selectorChoosed);
       if (isFound === undefined) {
         return false;
       } else {
@@ -104,6 +110,14 @@ export const MealsPage = () => {
 
         <div className="max-w-container-max mx-auto px-gutter w-full pb-xl">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-md gap-y-xl">
+
+            {
+              meals.length === 0  && <div className="text-center py-lg text-on-surface-variant">No meals!</div>
+            }
+
+            {
+              selector !== 'All meals' && mealsSelected.length === 0 && <div className="text-center text-headline-lg py-lg text-on-surface-variant">No meals!</div>
+            }
             {selector === 'All meals' && filter === undefined && meals.map((m) => (
               <MealCard key={m.id} {...m} />
             ))}
