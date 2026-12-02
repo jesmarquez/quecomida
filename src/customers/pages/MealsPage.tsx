@@ -84,24 +84,24 @@ export const MealsPage = () => {
     <main className="w-full pt-20">
       <div className="flex flex-col w-full relative">
         <div className="relative w-full h-128 min-h-100 flex items-center justify-center overflow-hidden mb-lg">
-          <div
-            className="absolute inset-0 bg-cover bg-center w-full h-full scale-105 transform origin-center transition-transform duration-[10000ms] hover:scale-100 ease-out"
-            style={{
-              backgroundImage:
-                "url('https://lh3.googleusercontent.com/aida-public/AB6AXuAbADyK1lAMzN0FdrNCFGj2LDVlbnlzwHLpKtQOosQaOwtDqiCW3y4zqbiHi0JU4JpvF3qLNgi6ErdmaDnWr2Zq6m0kPW8TB3khq-r_1PnlHlgu6mWRg5BC2RXTKi40oZzR3qM74gEculPkOybz7JGTqo5fKykPrEnWhktc5quHLI6XgKybK-KG5SWtrRcfJWKBWUWGYxwzW6b29D8BLjYLhCMBHbej_0H7_6QStwe4v8Oj1EdVMf0ldw')",
-            }}
-          ></div>
+          <div className="absolute inset-0 overflow-hidden">
+            <img
+              src="https://res.cloudinary.com/dw0my0f6o/image/upload/v1796149831/food-marketplace/bodegon_comida_casera_home_redondo_w49esu.png"
+              alt="Comida casera Sazona"
+              className="w-full h-full object-contain transition-transform duration-[10000ms] hover:scale-105 rounded-2xl"
+            />
+          </div>
           <div className="absolute inset-0 bg-linear-to-t from-surface via-surface/40 to-transparent mix-blend-multiply"></div>
           <div className="relative z-10 text-center max-w-200 px-gutter flex flex-col items-center">
             <span className="font-label-md text-label-md text-primary uppercase tracking-[0.2em] mb-sm">
-              Your Neighborhood
+              Tus cocineros
             </span>
             <h1 className="font-display-lg text-display-lg text-surface-bright mb-md text-balance drop-shadow-[0_2px_12px_rgba(33,27,18,0.4)]">
-              Discover Authentic Home Cooking
+              El sabor de casa, cerca de ti.
             </h1>
             <p className="font-body-lg text-body-lg text-surface-container-low max-w-150 drop-shadow-[0_1px_4px_rgba(33,27,18,0.5)]">
-              Taste the care and tradition in every bite, shared by local cooks
-              right in your community.
+              Saborea el esmero y la tradición en cada bocado, compartidos por cocineros locales
+              justo en tu propia comunidad.
             </p>
           </div>
         </div>

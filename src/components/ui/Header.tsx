@@ -23,11 +23,11 @@ export const Header = () => {
       <div className="flex items-center gap-md">
         <Link to="/">
         <img
-          alt="HomeChef Brand Logo"
+          alt="Sazona Brand Logo"
           className="h-8 w-auto object-contain"
-          src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEp5F3PQluY3sI8yOE17jt35i3m56n30cQZyPEEg0mZQumqAkFNc20mYunAb5asXRKuw4p6AyFgfdfvoPzExfWq3_RD1AiU8JE6kqFz4spHgyg2vZ3TTzaTA5z1r0rHHplRj0GdosDezJVF3KNGiKbFKPLEz7wH7C-5P-tnYRpCmOM7zZKPgNEFv4t4g6P_NEpy_O8ysKsv7xhzX2hJKGSBlVHF886yevrgUlT7FKZk2GOxswsSDa0gg"
+          src="https://res.cloudinary.com/dw0my0f6o/image/upload/v1796136449/food-marketplace/logo_small_ns9owv.png"
         />
-        <span className="font-headline-md text-headline-md text-primary tracking-tight">HomeChef</span>
+        {/* <span className="font-headline-md text-headline-md text-primary tracking-tight">Sazona</span> */}
         </Link>
       </div>
       <nav className="hidden md:flex items-center gap-lg">
