@@ -93,6 +93,15 @@ export const Header = () => {
         </div>
         </>)
       }
+      {
+        !isAuthenticated() && (
+          <nav className="hidden md:flex items-center gap-lg">
+            <Link className="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" to="/auth/login">
+              Login
+            </Link>
+          </nav>
+        )
+      }
     </div>
   </header>
   )
