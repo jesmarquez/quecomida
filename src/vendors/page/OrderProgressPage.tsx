@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router"
+import { useParams, useNavigate } from "react-router"
 import { getOrder } from "../../customers/actions/get-order.action";
 import type { Order, Status } from "../interfaces/order.interfaces";
 import { CardOrder } from "../components/CardOrder";
@@ -26,6 +26,7 @@ function getStepOrder(status: Status) {
 export const OrderProgressPage = () => {
   const { id } = useParams();
   const [order, setOrder] = useState<Order>();
+  let navigate = useNavigate();
 
   useEffect(() => {
     async function getOrderById() {
@@ -45,7 +46,7 @@ export const OrderProgressPage = () => {
     try {
       const data = await updateOrder(id!, status);
       console.log(data);
-      toast('Order updated!');
+      toast(`Order ${data.id.slice(-5) } updated!`);
     } catch (error) {
       console.log(error);
       toast.error('Error updating order!');
@@ -53,6 +54,12 @@ export const OrderProgressPage = () => {
     console.log(status);
 
   }
+
+  const handleBack = () => {
+    console.log('handleback');
+    navigate('/vendor/orders');
+  }
+
   return (
       <div
         className="flex flex-col w-full px-gutter md:px-lg py-lg max-w-container-max mx-auto gap-xl"
@@ -61,7 +68,9 @@ export const OrderProgressPage = () => {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-lg relative">
           <div className="col-span-1 md:col-span-4 flex flex-col gap-md sticky top-[120px] self-start z-10">
             <div className="flex items-center gap-sm">
-              <button className="w-12 h-12 flex items-center justify-center rounded-full bg-surface-container hover:bg-surface-container-high transition-colors group cursor-pointer">
+              <button
+                onClick={ () => handleBack() } 
+                className="w-12 h-12 flex items-center justify-center rounded-full bg-surface-container hover:bg-surface-container-high transition-colors group cursor-pointer">
                 <span className="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors"
                   >arrow_back</span
                 >

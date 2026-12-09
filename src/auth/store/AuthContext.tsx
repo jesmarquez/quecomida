@@ -2,18 +2,19 @@
 import { createContext, useContext, useState, type ReactNode } from 'react';
 
 type AuthState = {
-  username: string | null;
-  token: string | null;
+  username: string;
+  token: string;
 };
 
 type AuthContextType = {
   authState: AuthState | undefined;
-  setAuthentication: (username: string | null, token: string) => boolean;
+  setAuthentication: (username: string, token: string) => boolean;
   getAuthentication: () => { username?: string | null; token?: string | null };
   isAuthenticated: () => boolean;
   logout: () => void;
   saveToken: (token: string) => void;
   getToken: () => string | null;
+  getUsername: () => string | null;
 };
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -21,9 +22,10 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [authState, setAuthState] = useState<AuthState>();
 
-  const setAuthentication = (username: string | null, token: string): boolean => {
+  const setAuthentication = (username: string, token: string): boolean => {
     setAuthState({ username, token });
     saveToken(token);
+    saveUsername(username);
     return true;
   };
 
@@ -37,7 +39,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   }
 
   const logout = () => {
-    setAuthentication(null, '');
+    setAuthentication('', '');
     localStorage.removeItem('username');
     localStorage.removeItem('token');
   };
@@ -51,8 +53,17 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     return localStorage.getItem('token');
   } 
 
+  const saveUsername = (username: string) => {
+    localStorage.setItem('username', username);
+    return;
+  }
+
+  const getUsername = () => {
+    return localStorage.getItem('username');
+  }
+
   return (
-    <AuthContext.Provider value={{ authState, setAuthentication, getAuthentication, isAuthenticated, logout, saveToken, getToken }}>
+    <AuthContext.Provider value={{ authState, setAuthentication, getAuthentication, isAuthenticated, logout, saveToken, getToken, getUsername }}>
       {children}
     </AuthContext.Provider>
   );

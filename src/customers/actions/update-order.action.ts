@@ -9,7 +9,8 @@ export const updateOrder = async (id: string, newStatus:Status) => {
       {
         status: newStatus
       });
-    console.log( data );
+    
+    return data;
     
   } catch (error) {
     if (axios.isAxiosError(error)) {

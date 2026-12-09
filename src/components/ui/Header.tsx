@@ -4,9 +4,9 @@ import { useAuth } from "../../auth/store/AuthContext";
 
 export const Header = () => {
   const [isOpen, setOpen ] = useState(false);
-
-  const { isAuthenticated, logout, getAuthentication } = useAuth();
+  const { isAuthenticated, logout, getAuthentication, getUsername } = useAuth();
   const navigate = useNavigate();
+
 
   const toggleDropDown = () => {
     setOpen(!isOpen);
@@ -68,14 +68,14 @@ export const Header = () => {
                     className="font-label-md text-label-md text-on-surface font-bold truncate"
                   >
                     {
-                      getAuthentication().username
+                      getUsername()
                     }
                   </div>
                   <div
                     className="font-body-sm text-[10px] text-on-surface-variant truncate"
                   >
                     {
-                      getAuthentication().username
+                      getUsername()
                     }
                   </div>
                 </div>
