@@ -21,7 +21,7 @@ export const CardItemsOrdered = ({ quantity, image,  title, price}: ItemOrderedP
             className="w-full md:w-32 h-32 md:h-24 bg-cover bg-center rounded-lg shadow-sm shrink-0"
             style = {{
               backgroundImage: image 
-                ? `url("${import.meta.env.VITE_QC_API_URL}${image}")`
+                ? `url("${image}")`
                 : undefined
             }}
           ></div>
