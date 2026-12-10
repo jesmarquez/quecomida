@@ -1,12 +1,19 @@
-import { useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { useEffect, useState } from "react";
+import { Link, useNavigate, useLocation } from "react-router";
 import { useAuth } from "../../auth/store/AuthContext";
+
+
+const styleActive = "transition-colors text-primary font-bold";
+const styleInactive = "font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors";
 
 export const Header = () => {
   const [isOpen, setOpen ] = useState(false);
-  const { isAuthenticated, logout, getAuthentication, getUsername } = useAuth();
+  const { isAuthenticated, logout, getUsername } = useAuth();
   const navigate = useNavigate();
-
+  
+  const { pathname } = useLocation();
+  const segments = pathname.split("/").filter(Boolean);
+  const lastSegment = segments[segments.length - 1];
 
   const toggleDropDown = () => {
     setOpen(!isOpen);
@@ -16,6 +23,8 @@ export const Header = () => {
     logout();
     navigate('/auth?login');
   }
+
+  // const onHandleLink = (whatLink: string)
 
   return (
   <header className="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
@@ -33,15 +42,14 @@ export const Header = () => {
       <nav className="hidden md:flex items-center gap-lg">
         { isAuthenticated() && (
           <>
-          <Link className="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" to="/">
+          <Link to="/" className={ `${ lastSegment === undefined ? styleActive : styleInactive} `}>
             Discover Meals
           </Link>
-          <Link to="/vendor/orders" className="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors">My Orders</Link>
-          <Link to="/vendor/dashboard" aria-current="page" className="transition-colors text-primary font-bold">
+          <Link to="/vendor/dashboard" className={ `${ lastSegment === 'dashboard' ? styleActive : styleInactive} `}>
             My Kitchen
           </Link>
-          <Link to="/vendor/orders" className="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors">
-            Orders Received
+          <Link to="/vendor/orders" className={ `${ lastSegment === 'orders' ? styleActive : styleInactive} `}>
+            My Orders
           </Link>
           </>)
         }
