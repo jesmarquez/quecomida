@@ -63,7 +63,7 @@ export const LoginPage = () => {
 
     const dataAuth = await loginAction(email, password);
     
-    if ( dataAuth.token ) {
+    if ( dataAuth.token && dataAuth.username ) {
       saveToken(dataAuth.token);
       setAuthentication(dataAuth.username, dataAuth.token);
       console.log(dataAuth.username, dataAuth.token);

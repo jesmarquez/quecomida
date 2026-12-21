@@ -1,6 +1,6 @@
 import { createHashRouter, Navigate } from 'react-router';
 import { DashboardPage } from '../vendors/page/DashboardPage';
-import { LoginPage } from '../auth/pages/LoginPage';
+import { LoginPage } from '../auth/pages/loginPage';
 import { AddMealPage } from '../vendors/page/AddMealPage';
 import { MainLayout } from '../components/layouts/MainLayout';
 import { MealsPage } from '../customers/pages/MealsPage';
