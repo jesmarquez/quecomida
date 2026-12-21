@@ -1,6 +1,6 @@
 import { createHashRouter, Navigate } from 'react-router';
 import { DashboardPage } from '../vendors/page/DashboardPage';
-import { LoginPage } from '../auth/pages/LoginPage';
+import { LoginPage } from '../auth/pages/loginPage';
 import { AddMealPage } from '../vendors/page/AddMealPage';
 import { MainLayout } from '../components/layouts/MainLayout';
 import { MealsPage } from '../customers/pages/MealsPage';
@@ -10,6 +10,7 @@ import { OrderConfirmedPage } from '../customers/pages/OrderConfirmedPage';
 import { RegisterVendorPage } from '../auth/pages/RegisterVendorPage';
 import { ForgetPasswordPage } from '../auth/pages/ForgetPasswordPage';
 import { ChangePasswordPage } from '../auth/pages/ChangePasswordPage';
+import { SignupErrorPage } from '../auth/pages/SignupErrorPage';
 import { OrderProgressPage } from '../vendors/page/OrderProgressPage';
 
 export const appRouter = createHashRouter([
@@ -78,6 +79,10 @@ export const appRouter = createHashRouter([
         element: <ChangePasswordPage/>
       }
     ]
+  },
+  {
+    path: 'signup-error',
+    element: <SignupErrorPage/>
   },
   {
     path:  '*',

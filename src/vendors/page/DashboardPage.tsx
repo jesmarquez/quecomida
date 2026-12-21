@@ -42,12 +42,14 @@ export const DashboardPage = () => {
         setAuthentication(data.email , token);
         setReady(true);
       } catch (error) {
-        // Token was invalid/expired — your axios interceptor already clears
-        // it and redirects to /login on a 401, so this catch is mostly a
-        // safety net for other errors.
-        // navigate("/auth/login", { replace: true });
         if (axios.isAxiosError<{ error?: string }>(error)) {
-          if (error?.response?.status === 401 ) logout();
+          if (error.response?.status === 401) {
+            // Token is invalid or expired: clear it and ask the vendor to log in again.
+            logout();
+            toast.info('Your session has expired. Please log in again.');
+            navigate("/auth/login", { replace: true });
+            return;
+          }
           const status = error.response?.data?.error ?? error.message
           const backendMessage = error.response?.data?.error ?? error.message;
           console.log(`Error ${status ?? 'no response'}: ${backendMessage}`);
@@ -67,6 +69,8 @@ export const DashboardPage = () => {
         setMealList(data);
       } catch(error) {
         console.log(error);
+        // initDashboard already sends an expired session to login.
+        if (axios.isAxiosError(error) && error.response?.status === 401) return;
         toast.warning('Error loading meals');
       }
     }
