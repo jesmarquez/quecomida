@@ -17,7 +17,7 @@ import axios from "axios";
 export const DashboardPage = () => {
   const [mealList, setMealList] = useState<Meal[]>([]);
   const navigate = useNavigate();
-  const { saveToken, setAuthentication, getToken, logout } = useAuth();
+  const { saveToken, setAuthentication, getToken } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
   const [ready, setReady] = useState(false);
   const [mealToDelete, setMealToDelete] = useState<Meal | null>(null);
@@ -43,13 +43,6 @@ export const DashboardPage = () => {
         setReady(true);
       } catch (error) {
         if (axios.isAxiosError<{ error?: string }>(error)) {
-          if (error.response?.status === 401) {
-            // Token is invalid or expired: clear it and ask the vendor to log in again.
-            logout();
-            toast.info('Your session has expired. Please log in again.');
-            navigate("/auth/login", { replace: true });
-            return;
-          }
           const status = error.response?.data?.error ?? error.message
           const backendMessage = error.response?.data?.error ?? error.message;
           console.log(`Error ${status ?? 'no response'}: ${backendMessage}`);
@@ -69,7 +62,7 @@ export const DashboardPage = () => {
         setMealList(data);
       } catch(error) {
         console.log(error);
-        // initDashboard already sends an expired session to login.
+        // No token: initDashboard already sends the vendor to login.
         if (axios.isAxiosError(error) && error.response?.status === 401) return;
         toast.warning('Error loading meals');
       }
@@ -122,7 +115,7 @@ export const DashboardPage = () => {
     } catch (error) {
       if (axios.isAxiosError(error)) {
         if (error.response) {
-          const backendMessage = error.response.data?.message || error.response.data;
+          const backendMessage = error.response.data?.error;
           console.log(`Error ${error.response.status}: ${backendMessage}`);
           setMessageErrorConfirmDelete(backendMessage || 'Failed delete meal');
         } else if (error.request) {
